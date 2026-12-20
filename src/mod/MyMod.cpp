@@ -1,6 +1,3 @@
-#define LL_MEMORY_OPERATORS
-
-#include "ll/api/memory/MemoryOperators.h" // IWYU pragma: keep
 #include "mod/MyMod.h"
 #include "sens/JavaSensitivity.hpp"
 
