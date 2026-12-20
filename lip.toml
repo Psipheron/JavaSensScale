@@ -1,6 +1,6 @@
 format = 4
 id = "github.com/LiteLDev/levilamina-mod-template"
-version = "0.0.1"
+version = "0.0.0"
 
 [info]
 name = "My Mod"
@@ -16,7 +16,7 @@ side = "server"
 platform = "win-x64"
 
 [variants."".deps]
-"github.com/LiteLDev/LeviLamina" = "26.50.*"
+"github.com/LiteLDev/LeviLamina" = "26.60.*"
 
 [[variants."".assets]]
 type = "zip"
