@@ -14,6 +14,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install LLVM 22+ (satisfies MSVC STL1000)
+        shell: pwsh
+        run: |
+          choco install llvm --version=22.1.0 -y
+          $llvmBin = "C:\Program Files\LLVM\bin"
+          if (Test-Path $llvmBin) {
+            $llvmBin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+            $env:PATH = "$llvmBin;$env:PATH"
+          }
+          clang-cl --version
+
       - name: Setup xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
