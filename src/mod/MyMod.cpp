@@ -1,4 +1,8 @@
+#define LL_MEMORY_OPERATORS
+
+#include "ll/api/memory/MemoryOperators.h" // IWYU pragma: keep
 #include "mod/MyMod.h"
+#include "sens/JavaSensitivity.hpp"
 
 #include "ll/api/mod/RegisterHelper.h"
 
@@ -10,20 +14,26 @@ MyMod& MyMod::getInstance() {
 }
 
 bool MyMod::load() {
-    getSelf().getLogger().debug("Loading...");
-    // Code for loading the mod goes here.
+    constexpr double kDefaultPercent = 100.0;
+    const double degPerCount = java_sens::degreesPerCountFromPercent(kDefaultPercent);
+    const double counts360 = java_sens::countsFor360FromPercent(kDefaultPercent);
+    getSelf().getLogger().info(
+        "Loading JavaSensScale ({}% -> {:.4f} deg/count, {:.1f} counts/360)...",
+        kDefaultPercent,
+        degPerCount,
+        counts360
+    );
     return true;
 }
 
 bool MyMod::enable() {
-    getSelf().getLogger().debug("Enabling...");
-    // Code for enabling the mod goes here.
+    getSelf().getLogger().info("Enabling JavaSensScale...");
+    // Next step: hook Bedrock client look/turn input and apply java_sens::degreesPerCountFromPercent(...)
     return true;
 }
 
 bool MyMod::disable() {
-    getSelf().getLogger().debug("Disabling...");
-    // Code for disabling the mod goes here.
+    getSelf().getLogger().info("Disabling JavaSensScale...");
     return true;
 }
 
