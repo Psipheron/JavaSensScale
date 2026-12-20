@@ -14,16 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install xmake
-        shell: pwsh
-        run: |
-          Invoke-Expression (Invoke-Webrequest 'https://raw.githubusercontent.com/tboox/xmake/master/scripts/get.ps1' -UseBasicParsing).Content
-          $xmakeBin = "$env:LOCALAPPDATA\xmake"
-          if (Test-Path $xmakeBin) {
-            $xmakeBin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            $env:PATH = "$xmakeBin;$env:PATH"
-          }
-          xmake --version
+      - name: Setup xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
 
       - name: Configure xmake for client
         shell: pwsh
